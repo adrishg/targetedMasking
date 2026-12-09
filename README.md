@@ -237,8 +237,8 @@ python -m unittest
 If you use this repository, please cite:
 
 Hernandez-Gonzalez A, Lopez-Mateos D, Harris B, Narang K, Siritanapivat A, Yarov-Yarovoy V.
-Targeted multiple sequence alignment masking reshapes structural sampling in mutant voltage-gated
-ion channels. Yarov-Yarovoy Lab, University of California, Davis; 2026.
+*Targeted multiple sequence alignment masking reshapes structural sampling in mutant voltage-gated
+ion channels.* Yarov-Yarovoy Lab, University of California, Davis; 2026 (manuscript in preparation).
 
 ## Disclaimer
 
