@@ -81,11 +81,10 @@ Notice the biophysical distinction between the two mutant classes:
 
 ### 2. Mutant-aware 3D viewer (`Display 3D structure`)
 
-In Google Colab, the interactive `py3Dmol` viewer distinguishes the mutant site from regional masking automatically:
-- **Warm grey cartoon (`#cfc8b8`):** Vanilla rank 1 control (with the vanilla mutant residue sidechain in **dark slate** sticks/sphere).
-- **Light stone cartoon (`#e5e7eb`):** Unmasked core of the targeted-masked model.
+In Google Colab, the interactive `py3Dmol` viewer matches the **Figure 1B** palette automatically:
+- **Warm beige (`#cfc8b8` / `#e5dec9`)** for **WT** runs, or **cool slate-grey (`#94a3b8` / `#cbd5e1`)** for **mutant** runs: Vanilla rank 1 control and unmasked scaffold (with the vanilla mutant sidechain in **dark slate** sticks/sphere).
 - **Blue cartoon (`#2563eb`):** Percentage-masked gating/VSD regions (`percent_mask_positions`).
-- **Vivid green sphere + sidechain sticks + floating 3D label (`#16a34a`, e.g. `R406 (100% mask)`):** Mutant / `100%`-masked site (`full_mask_positions`).
+- **Vivid green sphere + sidechain sticks + floating 3D label (`#16a34a`, e.g. `R406 (100% mask)`):** Mutated / `100%`-masked residue(s) (`full_mask_positions`).
 - **Helpful controls for full channels:**
   - Switch **`camera_focus`** to **`"zoom on mutant / full-mask site"`** to jump straight into the `R406` or `Q1169–Q1171` pocket.
   - Enable **`hide_low_plddt_loops = True`** to hide unstructured cytoplasmic loops (`pLDDT < 50`) so all four transmembrane repeats (`DI–DIV`) are unobstructed.

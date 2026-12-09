@@ -12,8 +12,8 @@ __pycache__/
 *.a3m
 *.json
 *.png
-!assets/targeted-masking-conformational-sampling.png
 !assets/targeted-masking-conformational-sampling_bgless.png
+!assets/targeted-masking_masked_-conformational-sampling_bgless.png
 !assets/Figure_1.png
 !assets/walkthrough_full_channel_mutants.png
 

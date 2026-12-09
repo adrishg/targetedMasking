@@ -7,7 +7,7 @@
 ![Python 3.10+ (standard library only)](https://img.shields.io/badge/python-3.10%2B%20%C2%B7%20stdlib%20only-3776ab)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<img src="./assets/targeted-masking-conformational-sampling_bgless.png" alt="Targeted masking and conformational sampling" width="300" align="right">
+<img src="./assets/targeted-masking_masked_-conformational-sampling_bgless.png" alt="Targeted masking and conformational sampling" width="300" align="right">
 
 Targeted Masking is an AlphaFold2/ColabFold workflow for hypothesis-driven conformational sampling.
 It selectively masks user-defined columns of a multiple sequence alignment (MSA) while retaining the
@@ -53,9 +53,11 @@ structures.
 </p>
 
 *Figure 1. (A) Targeted masking replaces homolog residues with `X` only at chosen positions (masked
-positions, blue; mutated position, green), keeping the query and every other column. Matched ensembles
-are filtered for recycle convergence and quality before structural features are measured. (B) Reducing
-local MSA-derived constraints around a mutation can make alternative contact geometries accessible.*
+positions, blue; mutated position, green), keeping the query and every other column intact. Matched
+ensembles are filtered for recycle convergence (`r0–r10`) and quality before structural features are
+measured. (B) Comparing **vanilla WT** (beige), **vanilla mutant** (slate-grey), and **targeted-masked
+mutant** predictions: reducing local MSA-derived constraints (blue) around a mutated residue (green)
+makes alternative local contact geometries accessible without disrupting the unmasked channel scaffold.*
 
 ### Two kinds of masked positions
 
@@ -120,7 +122,7 @@ writes one line per sequence and re-reads the masked A3M to verify it before pre
   <img src="assets/walkthrough_full_channel_mutants.png" alt="Full-channel mutant targeted masking examples: CaV1.2 G406R (1,685 aa) and NaV1.5 IFM->QQQ (1,572 aa)" width="100%">
 </p>
 
-*Full-channel Colab outputs (`L4` GPU, `num_models = 1`, `use_fast_kernels = True`). Mutant/`100%`-masked residues are rendered distinctly in **green** (with sidechain sticks and 3D labels), `50%`-masked gating regions in **blue**, and the vanilla control in **warm grey**. See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the complete step-by-step tutorial.*
+*Full-channel Colab outputs (`L4` GPU, `num_models = 1`, `use_fast_kernels = True`), following the Figure 1B color scheme: **mutated/`100%`-masked residues** in **green** (with sidechain sticks and 3D labels), **`50%` targeted-masked regions** in **blue**, and **mutant unmasked scaffold / vanilla mutant control** in **cool slate-grey**. See [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md) for the complete step-by-step tutorial.*
 
 Open any of the notebooks in Google Colab, select a GPU runtime (`T4` for small domains; `L4` or `A100` for full channels `>1,200 aa`), and use `Runtime → Run all`. The notebook:
 
