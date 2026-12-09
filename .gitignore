@@ -14,6 +14,8 @@ __pycache__/
 *.png
 !assets/targeted-masking-conformational-sampling.png
 !assets/targeted-masking-conformational-sampling_bgless.png
+!assets/Figure_1.png
+!assets/walkthrough_full_channel_mutants.png
 
 # Local environments
 .venv/

@@ -174,33 +174,63 @@ def separate_jobs(args):
     return jobs, report
 
 
+EPILOG = """examples:
+  # mutation site fully masked + dynamic region masked at 50% (manuscript setting)
+  python scripts/targetedMasking.py --input-a3m in.a3m --output-a3m out.a3m \\
+      --mask A:405 --stochastic-mask A:390-420 --channel-mask-percent 0.5 --seed 7
+
+  # compact homotetramer (all four copies share one MSA block)
+  python scripts/targetedMasking.py --input-a3m kv.a3m --output-a3m kv.masked.a3m \\
+      --mask A:288-328 --all-copies
+
+  # heteromer: different positions in blocks A and B; check without writing
+  python scripts/targetedMasking.py --input-a3m complex.a3m --dry-run \\
+      --mask A:20-25 --mask B:10,15
+
+positions are 1-based within each stored block (A = first unique sequence).
+--channel-mask-percent is a per-residue probability in [0, 1]: 0.5 means 50%.
+"""
+
+
 def main(mode="auto", argv=None):
     description = ("Auto-detect monomer/homomer/heteromer from ColabFold A3M metadata; "
                    "headerless inputs are treated as monomers. " if mode == "auto" else "")
-    parser = argparse.ArgumentParser(description=description + f"Verified {mode} A3M masking; preserves query, "
-                                     "headers, gaps, insertions and paired/unpaired row order.")
-    parser.add_argument("--input-a3m")
-    parser.add_argument("--output-a3m")
+    parser = argparse.ArgumentParser(
+        description=description + f"Verified {mode} A3M masking; preserves query, "
+        "headers, gaps, insertions and paired/unpaired row order.",
+        epilog=EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--input-a3m", help="Unmasked ColabFold A3M (combined file for complexes)")
+    parser.add_argument("--output-a3m", help="Masked A3M to create (never overwrites an existing file)")
     parser.add_argument("--mask", action="append", default=[], metavar="BLOCK:POSITIONS",
-                        help="Repeat for different stored blocks; 1-based local positions")
-    parser.add_argument("--stochastic-mask", action="append", default=[], metavar="BLOCK:POSITIONS")
+                        help="Full (100%%) masking, e.g. A:405 or A:20-25,30. "
+                             "Repeat for different stored blocks; 1-based local positions")
+    parser.add_argument("--stochastic-mask", action="append", default=[], metavar="BLOCK:POSITIONS",
+                        help="Percentage masking at these positions, with probability "
+                             "--channel-mask-percent per homolog residue")
     parser.add_argument("--mask-unit", "--mask-chain", dest="mask_unit", default="A",
                         help="Stored block for legacy range options, NOT physical copy ID")
-    parser.add_argument("--mutant-ranges", default="")
-    parser.add_argument("--channel-masking", default="")
-    parser.add_argument("--channel-mask-percent", type=float, default=1.0)
-    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--mutant-ranges", default="",
+                        help="Legacy alias: full masking of these positions in --mask-chain")
+    parser.add_argument("--channel-masking", default="",
+                        help="Legacy alias: percentage masking of these positions in --mask-chain")
+    parser.add_argument("--channel-mask-percent", type=float, default=1.0, metavar="FRACTION",
+                        help="Per-residue masking probability for percentage masking, in [0,1] "
+                             "(0.5 = 50%%; default 1.0)")
+    parser.add_argument("--seed", type=int, default=7,
+                        help="Random seed for percentage masking (default 7)")
     parser.add_argument("--masking-char", choices=["X"], default="X",
                         help="X preserves gap topology and paired/unpaired occupancy")
     parser.add_argument("--all-copies", action="store_true",
                         help="Acknowledge masking ALL copies sharing a compact alignment block")
-    parser.add_argument("--query-fasta", "--multimer-fasta", dest="query_fasta")
-    parser.add_argument("--chain-sep", default=":")
+    parser.add_argument("--query-fasta", "--multimer-fasta", dest="query_fasta",
+                        help="Optional FASTA to verify query sequences, order and copy counts")
+    parser.add_argument("--chain-sep", default=":", help="Chain separator in --query-fasta (default ':')")
     parser.add_argument("--report-json", help="Default: OUTPUT.a3m.audit.json")
     parser.add_argument("--dry-run", action="store_true", help="Validate/mask in memory; write nothing")
     parser.add_argument("--verify-output", help="Audit an existing masked A3M against input; write nothing")
     if mode in ("heteromer", "auto"):
-        parser.add_argument("--chain-a3m", action="append", default=[], metavar="BLOCK=PATH")
+        parser.add_argument("--chain-a3m", action="append", default=[], metavar="BLOCK=PATH",
+                            help="Separate per-subunit monomer A3Ms (repeat); outputs stay separate")
         parser.add_argument("--output-dir", help="Existing directory for separate subunit outputs")
     else:
         parser.set_defaults(chain_a3m=[], output_dir=None)
