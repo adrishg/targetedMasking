@@ -89,7 +89,7 @@ structural integrity checks, and experimental PDB references.
 
 - **Pre-loaded ColabFold notebooks** (pre-executed with real GPU outputs so you can inspect results directly on GitHub or launch in Google Colab):
   - [`targetedMasking_AF2_v1_Cav12_vsd2Test.ipynb`](targetedMasking_AF2_v1_Cav12_vsd2Test.ipynb): quick single-domain demo (**Ca<sub>V</sub>1.2 VSD-II**, `139 aa`, `36` sites at `50%`).
-  - [`targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb`](targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb): C-terminally trimmed 4-domain mutant channel (**Ca<sub>V</sub>1.2 G406R**, `1,685 aa`; `R406` at `100%` + `267` VSD/pore sites at `50%`).
+  - [`targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb`](targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb): C-terminally trimmed 4-domain mutant channel (**Ca<sub>V</sub>1.2 G406R**, `1,685 aa`; single-site `R406` at `100%` + `267` VSD/pore sites at `50%` demo; manuscript production `v3` masked `402–406` at `100%`).
   - [`targetedMasking_AF2_Nav15_QQQ_fullChannel.ipynb`](targetedMasking_AF2_Nav15_QQQ_fullChannel.ipynb): full 4-domain motif mutant channel (**Na<sub>V</sub>1.5 IFM→QQQ**, `1,572 aa`; `Q1169–Q1171` at `100%` + `190` `nav15_v2` sites at `50%`).
 - [`docs/WALKTHROUGH.md`](docs/WALKTHROUGH.md):
   step-by-step visual walkthrough covering construct trimming, percentage vs. mutant-site masking, mutant-aware 3D visualization, and full-channel metric interpretation.
@@ -115,7 +115,7 @@ writes one line per sequence and re-reads the masked A3M to verify it before pre
 | Pre-loaded Notebook | Construct (`length`) | Mask Setup | Open in Colab |
 |---|---|---|---|
 | [`targetedMasking_AF2_v1_Cav12_vsd2Test.ipynb`](targetedMasking_AF2_v1_Cav12_vsd2Test.ipynb) | Ca<sub>V</sub>1.2 VSD-II (`139 aa`) | `36` VSD positions at `50%` (`5` models/branch; ~8 min on T4) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/adrishg/targetedMasking/blob/main/targetedMasking_AF2_v1_Cav12_vsd2Test.ipynb) |
-| [`targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb`](targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb) | Ca<sub>V</sub>1.2 G406R (`1,685 aa`, C-term trimmed) | **`R406` at `100%`** (green) + `267` sites at `50%` (blue) (`1` model/branch, fast kernels; L4/A100) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/adrishg/targetedMasking/blob/main/targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb) |
+| [`targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb`](targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb) | Ca<sub>V</sub>1.2 G406R (`1,685 aa`, C-term trimmed) | **`R406` at `100%`** (green) + `267` sites at `50%` (blue; single-site demo; manuscript `v3` masked `402–406` at `100%`; `1` model/branch, fast kernels; L4/A100) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/adrishg/targetedMasking/blob/main/targetedMasking_AF2_Cav12_G406R_trimmedChannel.ipynb) |
 | [`targetedMasking_AF2_Nav15_QQQ_fullChannel.ipynb`](targetedMasking_AF2_Nav15_QQQ_fullChannel.ipynb) | Na<sub>V</sub>1.5 IFM→QQQ (`1,572 aa`, 4-domain) | **`Q1169–Q1171` at `100%`** (green) + `190` sites at `50%` (blue) (`1` model/branch, fast kernels; ~8 min on L4) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/adrishg/targetedMasking/blob/main/targetedMasking_AF2_Nav15_QQQ_fullChannel.ipynb) |
 
 <p align="center">
